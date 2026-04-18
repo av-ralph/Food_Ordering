@@ -1,0 +1,316 @@
+/* General */
+body, html {
+    font-family: 'Poppins', 'Roboto', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f8fafc;
+    color: #222;
+}
+
+/* Banner Section */
+.banner {
+    background: linear-gradient(90deg, #476EAE 60%, #f2745f 100%);
+    color: #fff;
+    padding: 48px 0 32px 0;
+    text-align: center;
+}
+
+.banner h4 {
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 12px;
+    font-style: italic;
+}
+
+.banner h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+    letter-spacing: 1px;
+}
+
+.primary-button a {
+    background: #fff;
+    color: #f2745f;
+    padding: 12px 32px;
+    border-radius: 24px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(71,110,174,0.10);
+    transition: background 0.2s, color 0.2s;
+}
+
+.primary-button a:hover {
+    background: #f2745f;
+    color: #fff;
+}
+
+/* Banner Image */
+.banner-image img {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 18px;
+    margin: 24px auto 12px auto;
+    box-shadow: 0 2px 12px rgba(71,110,174,0.10);
+    display: block;
+}
+
+/* Banner with background image */
+.banner-bg {
+    position: relative;
+    background: url('../img/banner.jpg') center center/cover no-repeat;
+    color: #fff;
+    padding: 64px 0 48px 0;
+    text-align: center;
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 24px; 
+    overflow: hidden;  
+}
+
+.banner-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(71,110,174,0.45);
+    z-index: 1;
+}
+
+.banner-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.banner-content h4,
+.banner-content h2,
+.banner-content .primary-button {
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.18);
+}
+
+.banner-content h4 {
+    font-size: 1.2rem;
+    font-weight: 400;
+    margin-bottom: 12px;
+    font-style: italic;
+}
+
+.banner-content h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+    letter-spacing: 1px;
+}
+
+.primary-button a {
+    background: #fff;
+    color: #f2745f;
+    padding: 12px 32px;
+    border-radius: 24px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(71,110,174,0.10);
+    transition: background 0.2s, color 0.2s;
+}
+
+.primary-button a:hover {
+    background: #f2745f;
+    color: #fff;
+}
+
+/* Category Slide Section */
+.categories {
+    margin: 40px auto;
+    max-width: 900px;
+    padding: 0 16px;
+    overflow-x: auto;
+}
+
+.category-list {
+    display: flex;
+    gap: 24px;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px;
+}
+
+.category-card {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 2px 12px rgba(71,110,174,0.10);
+    padding: 22px 16px;
+    min-width: 140px;
+    max-width: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: box-shadow 0.2s, transform 0.2s, background 0.2s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    scroll-snap-align: start;
+    margin-right: 0;
+}
+
+.category-card:last-child {
+    margin-right: 0;
+}
+
+.category-card:hover {
+    box-shadow: 0 6px 24px rgba(71,110,174,0.18);
+    transform: translateY(-6px) scale(1.05);
+    background: #f5f8ff;
+}
+
+.category-card img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 14px;
+    background: #eee;
+    box-shadow: 0 2px 8px rgba(71,110,174,0.10);
+    border: 3px solid #f2745f;
+    transition: border-color 0.2s;
+}
+
+.category-card:hover img {
+    border-color: #476EAE;
+}
+
+.category-card span {
+    font-size: 1.08rem;
+    color: #476EAE;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 0.5px;
+    margin-top: 4px;
+    transition: color 0.2s;
+}
+
+.category-card:hover span {
+    color: #f2745f;
+}
+
+.category-card.active-category {
+    border: 2px solid #476EAE;
+    background: #f5f8ff;
+    box-shadow: 0 6px 24px rgba(71,110,174,0.18);
+    transform: scale(1.07);
+}
+
+/* Hide scrollbar for Webkit browsers */
+.category-list::-webkit-scrollbar {
+    display: none;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+    .category-list {
+        gap: 12px;
+    }
+    .category-card {
+        min-width: 110px;
+        max-width: 130px;
+        padding: 12px 6px;
+    }
+    .category-card img {
+        width: 54px;
+        height: 54px;
+    }
+}
+
+/* Cook Delicious Section */
+.cook-delicious {
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 2px 12px rgba(71,110,174,0.07);
+    margin: 32px auto;
+    max-width: 900px;
+    padding: 40px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.cook-delicious .section-header h2 {
+    font-size: 2rem;
+    color: #476EAE;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+.cook-delicious .section-header p {
+    font-size: 1.1rem;
+    color: #222;
+    margin-bottom: 32px;
+}
+
+.cook-delicious .features {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.feature-item {
+    background: #f8fafc;
+    border-radius: 18px;
+    box-shadow: 0 2px 8px rgba(71,110,174,0.06);
+    padding: 28px 22px;
+    width: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 18px;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.feature-item:hover {
+    box-shadow: 0 4px 16px rgba(71,110,174,0.13);
+    transform: translateY(-4px) scale(1.03);
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    color: #f2745f;
+    margin-bottom: 16px;
+}
+
+.feature-item h3 {
+    font-size: 1.2rem;
+    color: #476EAE;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.feature-item p {
+    font-size: 1rem;
+    color: #444;
+    margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+    .cook-delicious {
+        padding: 18px 6px;
+        max-width: 98vw;
+    }
+    .cook-delicious .features {
+        flex-direction: column;
+        gap: 18px;
+    }
+    .feature-item {
+        width: 100%;
+        padding: 18px 10px;
+    }
+}

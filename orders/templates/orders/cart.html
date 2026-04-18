@@ -1,0 +1,63 @@
+{% extends "orders/base.html" %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shopping Cart</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+        th { background-color: #f2f2f2; }
+        .total { font-weight: bold; }
+        .empty-cart { text-align: center; margin-top: 40px; font-size: 1.2em; }
+        .checkout-btn { margin-top: 20px; padding: 10px 20px; font-size: 1em; }
+    </style>
+</head>
+<body>
+    <h1>Your Shopping Cart</h1>
+    {% if cart_items %}
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Unit Price</th>
+                <th>Subtotal</th>
+                <th>Remove</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in cart_items %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>${{ item.product.price }}</td>
+                <td>${{ item.subtotal }}</td>
+                <td>
+                    <form method="post" action="{% url 'orders:cart_remove' item.product.id %}">
+                        {% csrf_token %}
+                        <button type="submit">Remove</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="3" class="total">Total</td>
+                <td colspan="2" class="total">${{ cart_total }}</td>
+            </tr>
+        </tfoot>
+    </table>
+    <form method="post" action="{% url 'orders:checkout' %}">
+        {% csrf_token %}
+        <button type="submit" class="checkout-btn">Checkout</button>
+    </form>
+    {% else %}
+    <div class="empty-cart">Your cart is empty.</div>
+    {% endif %}
+</body>
+</html>
+{% endblock content %}

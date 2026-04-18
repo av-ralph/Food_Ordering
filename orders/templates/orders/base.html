@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Food Hub Programmers Guild</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <link rel="stylesheet" href="{% static 'orders/css/thebase.css' %}">
+    <link rel="stylesheet" href="{% static 'orders/css/index.css' %}">
+    <link rel="stylesheet" href="{% static 'orders/css/menu.css' %}">
+        <link rel="stylesheet" href="{% static 'orders/css/login.css' %}">
+    <link href="https://fonts.googleapis.com/css?family=Roboto:400,700|Spectral:400,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <meta name="theme-color" content="#f2745f">
+</head>
+<body>
+    <header class="app-header">
+        <div class="appbar">
+            <a href="{% url 'index' %}" class="logo">
+                <img src="{% static 'orders/img/Logo.jpg' %}" alt="Food Hub" class="logo-img">
+                <span class="logo-text">Food<span style="color:#f2745f;">Hub</span></span>
+            </a>
+            <button class="hamburger" aria-label="Menu" onclick="document.querySelector('.drawer').classList.toggle('open')">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+    <nav class="drawer">
+        <div class="drawer-header">
+            <span class="drawer-title">Menu</span>
+            <button class="drawer-close" onclick="document.querySelector('.drawer').classList.remove('open')">&times;</button>
+        </div>
+        <ul class="drawer-menu">
+            <li><a href="">Menu</a></li>
+            <li><a href="#">Payment Methods</a></li>
+            <li><a href="#">Delivery Zones</a></li>
+            <li><a href="#">Service Hours</a></li>
+            <li><a href="#">Feedback</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+        <div class="drawer-actions">
+            <a href="#" class="btn btn-outline">Sign Up</a>
+            <a href="#" class="btn btn-primary">Sign In</a>
+        </div>
+    </nav>
+    <main class="app-main">
+        {% block content %}
+        <section class="product-list">
+            <h2>Special Burgers</h2>
+            <div class="products">
+                <div class="product-card">
+                    <img src="{% static 'orders/img/burger1.jpg' %}" alt="Burger">
+                    <div class="product-info">
+                        <h3>Double Angus & Bacon Cheeseburger</h3>
+                        <p>$50.00</p>
+                        <button class="add-btn"><i class="fa fa-plus"></i> Add</button>
+                    </div>
+                </div>
+                <!-- Repeat product-card for more items -->
+            </div>
+        </section>
+        {% endblock %}
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="{% url 'index' %}" class="nav-item {% if request.resolver_match.url_name == 'index' %}active{% endif %}">
+            <i class="fa fa-home"></i><span>Home</span>
+        </a>
+        <a href="{% url 'menu' %}" class="nav-item {% if request.resolver_match.url_name == 'menu' %}active{% endif %}">
+            <i class="fa fa-utensils"></i><span>Menu</span>
+        </a>
+        <a href="{% url 'cart' %}" class="nav-item {% if request.resolver_match.url_name == 'cart' %}active{% endif %}">
+            <i class="fa fa-shopping-cart"></i><span>Cart</span>
+        </a>
+        <a href="{% url 'account' %}" class="nav-item {% if request.resolver_match.url_name == 'account' %}active{% endif %}">
+            <i class="fa fa-user"></i><span>Account</span>
+        </a>
+    </nav>
+
+    <script>
+        document.addEventListener('click', function(e) {
+            const drawer = document.querySelector('.drawer');
+            const hamburger = document.querySelector('.hamburger');
+            if (drawer.classList.contains('open') && !drawer.contains(e.target) && !hamburger.contains(e.target)) {
+                drawer.classList.remove('open');
+            }
+        });
+    </script>
+</body>
+</html>

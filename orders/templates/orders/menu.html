@@ -1,0 +1,36 @@
+{% extends "orders/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="menu-container">
+    <div class="menu-header">
+        <h1>Our Menu</h1>
+        <p>Explore our delicious offerings and satisfy your cravings!</p>
+        <hr>
+    </div>
+    <div class="menu-grid">
+        <div class="menu-item">
+            <img src="{% static 'orders/img/Lumpia.jpg' %}" alt="Lumpia">
+            <h3>Lumpia</h3>
+            <p>Crispy spring rolls filled with savory vegetables and meat.</p>
+            <span class="price">₱5.00</span>
+            <button type="submit" class="add-btn"><i class="fa fa-plus"></i> Add</button>
+        </div>
+        <div class="menu-item">
+            <img src="{% static 'orders/img/Banana-Cue.jpg' %}" alt="Banana-Cue">
+            <h3>Banana-Cue</h3>
+            <p>Sweet caramelized bananas skewered and fried to perfection.</p>
+            <span class="price">₱10.00</span>
+            <button type="submit" class="add-btn"><i class="fa fa-plus"></i> Add</button>
+        </div>
+        <div class="menu-item">
+            <img src="{% static 'orders/img/Drinks.jpg' %}" alt="Drinks">
+            <h3>Drinks</h3>
+            <p>Refreshing beverages to complement your Snacks.</p>
+            <span class="price">₱15.00</span>
+            <button type="submit" class="add-btn"><i class="fa fa-plus"></i> Add</button>
+        </div>
+        <!-- Add more .menu-item blocks here for other menu items -->
+    </div>
+</div>
+{% endblock %}

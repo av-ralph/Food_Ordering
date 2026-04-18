@@ -1,0 +1,70 @@
+{% extends "orders/base.html" %}
+{% load static %}
+{% block content %}
+
+<section class="banner banner-bg">
+    <div class="banner-overlay"></div>
+    <div class="banner-content">
+        <h4 style="color: black;">Order now and Satisfy your Cravings!</h4>
+        <h2 style="color: black;">Programmers Guild Foods</h2>
+        <div class="primary-button">
+            <a href="{% url 'menu' %}" class="scroll-link" data-id="book-table">Order Now</a>
+        </div>
+    </div> 
+</section>
+
+<section class="categories">
+    <div class="category-list">
+        <div class="category-card" onclick="plusSlides(0)">
+            <img src="{% static 'orders/img/Lumpia.jpg' %}" alt="Lumpia">
+            <span>Lumpia</span>
+        </div>
+        <div class="category-card" onclick="plusSlides(1)">
+            <img src="{% static 'orders/img/Banana-cue.jpg' %}" alt="Banana-Cue">
+            <span>Banana-Cue</span>
+        </div>
+        <div class="category-card" onclick="plusSlides(2)">
+            <img src="{% static 'orders/img/Drinks.jpg' %}" alt="Drinks">
+            <span>Drinks</span>
+        </div>
+        <div class="category-card" onclick="plusSlides(3)">
+            <img src="{% static 'orders/img/desserts.jpg' %}" alt="Desserts">
+            <span>Desserts</span>
+        </div>
+        <div class="category-card" onclick="plusSlides(4)">
+            <img src="{% static 'orders/img/sides.jpg' %}" alt="Sides">
+            <span>Sides</span>
+        </div>
+        <!-- Add more categories as needed -->
+    </div>
+</section>
+
+<section class="cook-delicious">
+    <div class="container">
+        <div class="section-header">
+        </div>
+        <div class="features">
+        </div>
+    </div>
+</section>
+
+<script>
+let currentCategory = 0;
+const cards = document.querySelectorAll('.category-card');
+
+function plusSlides(index) {
+    // Remove active class from all cards
+    cards.forEach(card => card.classList.remove('active-category'));
+    // Add active class to selected card
+    cards[index].classList.add('active-category');
+    // Scroll the selected card into view smoothly
+    cards[index].scrollIntoView({ behavior: 'smooth', inline: 'center' });
+}
+
+// Optionally, set the first category as active on page load
+if (cards.length > 0) {
+    plusSlides(0);
+}
+</script>
+
+{% endblock content %}

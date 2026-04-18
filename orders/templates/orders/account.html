@@ -1,0 +1,24 @@
+{% extends "orders/base.html" %}
+{% load static %}
+{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Account</title>
+    <link rel="stylesheet" href="{% static 'orders/styles.css' %}">
+</head>
+<body>
+    <div class="account-container">
+        <h1>My Account</h1>
+        <ul>
+            <!-- <li><a href="#">Profile</a></li>
+            <li><a href="#">Order History</a></li>
+            <li><a href="#">Settings</a></li> -->
+            <li><a href="{% url 'login' %}">Login</a></li>
+            <!-- <li><a href="#">Logout</a></li> -->
+        </ul>
+    </div>
+</body>
+</html>
+{% endblock content %}

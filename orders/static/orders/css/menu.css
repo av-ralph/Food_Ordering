@@ -1,0 +1,274 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Roboto', sans-serif;
+    background: #f9f9f9;
+    color: #333;
+    line-height: 1.6;
+}
+a {
+    text-decoration: none;
+    color: inherit;
+}
+ul {
+    list-style: none;
+}
+button {
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+/* Menu Page */
+.menu-container {
+    max-width: 1200px;
+    margin: 32px auto;
+    padding: 0 16px;
+}
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+}
+.menu-item {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    padding: 16px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.menu-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+}
+.menu-item img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+.menu-item h3 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+    color: #222;
+}
+.menu-item p {
+    font-size: 0.95rem;
+    color: #555;
+    margin-bottom: 12px;
+}
+.menu-item .price {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #f2745f;
+    margin-bottom: 16px;
+    display: block;
+}
+.menu-item .add-btn {
+    background: #f2745f;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 24px;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: background 0.2s;
+}
+.menu-item .add-btn:hover {
+    background: #d9614a;
+}
+.menu-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+.menu-header h1 {
+    font-size: 2.5rem;
+    color: #476EAE;
+    margin-bottom: 8px;
+}
+.menu-header p {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 24px;   
+}
+.menu-header hr {
+    width: 60px;
+    height: 4px;
+    background: #f2745f;
+    border: none;
+    border-radius: 2px;
+    margin: 0 auto;
+}
+/* Cook Delicious Section */
+.cook-delicious {
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 2px 12px rgba(71,110,174,0.07);
+    margin: 32px auto;
+    max-width: 900px;
+    padding: 40px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+} 
+.cook-delicious .section-header h2 {
+    font-size: 2rem;
+    color: #476EAE;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+.cook-delicious .section-header p {
+    font-size: 1.1rem;
+    color: #222;
+    margin-bottom: 32px;
+}
+.cook-delicious .features {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.feature-item {
+    background: #f8fafc;
+    border-radius: 18px;
+    box-shadow: 0 2px 8px rgba(71,110,174,0.06);
+    padding: 28px 22px;
+    width: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 18px;
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+.feature-item:hover {
+    box-shadow: 0 4px 16px rgba(71,110,174,0.13);
+    transform: translateY(-4px) scale(1.03);
+}
+.feature-icon {
+    font-size: 2.5rem;
+    color: #f2745f;
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+@media (max-width: 600px) {
+.feature-icon {
+    font-size: 2rem;
+    width: 54px;
+    height: 54px;
+}
+    .feature-icon {
+        font-size: 2rem;
+        width: 54px;
+        height: 54px;
+    }
+
+.feature-item h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+    .feature-item h3 {
+        font-size: 1rem;
+        margin-bottom: 10px;
+    }
+.feature-item p {
+    font-size: 0.9rem;
+}
+    .feature-item p {
+        font-size: 0.9rem;
+    }
+}
+.feature-item h3 {
+    font-size: 1.2rem;
+    color: #476EAE;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+.feature-item p {
+    font-size: 1rem;
+    color: #444;
+    margin: 0;
+}
+/* Buttons */
+@media (max-width: 700px) {
+    .cook-delicious {
+        padding: 18px 6px;
+        max-width: 98vw;
+    }
+    .cook-delicious .features {
+        flex-direction: column;
+        gap: 18px;
+    }
+    .feature-item {
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto 18px auto;
+    }
+}
+/* Buttons */
+.drawer {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 80%;
+    max-width: 300px;
+    height: 100%;
+    background: #fff;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+    transition: left 0.3s ease;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+}
+.drawer.open {
+    left: 0;
+}
+.drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border-bottom: 1px solid #eee;
+}
+.drawer-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #222;
+}
+.drawer-close {
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #666;
+}
+.drawer-close:hover {
+    color: #f2745f;
+}
+.drawer-menu {
+    flex: 1;
+    overflow-y: auto;
+}
+.drawer-menu li a {
+    display: block;
+    padding: 16px 24px;
+    color: #363e50;
+    text-decoration: none;
+    font-size: 1.08rem;
+    font-weight: 500;
+    border-bottom: 1px solid #f4f4f4;
+    transition: background 0.2s, color 0.2s;
+}
+
+.drawer-menu li a:hover {
+    background: #f2745f;
+    color: #fff;
+}
+
+
+
